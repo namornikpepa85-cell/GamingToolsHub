@@ -1,0 +1,13 @@
+{
+  "name": "gaming-tools-hub",
+  "version": "1.0.0",
+  "description": "Gaming Tools Hub - useful tools for gamers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
