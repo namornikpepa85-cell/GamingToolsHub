@@ -895,7 +895,7 @@ function valorantSensitivityTool() {
 }
 
 /* ========================================
-   VALORANT CROSSHAIR
+   VALORANT CROSSHAIR GENERATOR
 ======================================== */
 
 function valorantCrosshairTool() {
@@ -927,47 +927,184 @@ function valorantCrosshairTool() {
 
 <script>
 
-document
-.getElementById("generate-crosshair")
-.addEventListener("click", () => {
+(function () {
 
-    const codes = [
-
-        "0;P;c;5;h;0;f;0;0t;4;0l;2;0o;2;0a;1;0f;0;1b;0",
-
-        "0;P;c;5;h;0;f;0;0t;2;0l;4;0o;2;0a;1;0f;0;1b;0",
-
-        "0;P;c;1;h;0;f;0;0t;3;0l;2;0o;2;0a;1;0f;0;1b;0",
-
-        "0;P;c;4;h;0;f;0;0t;2;0l;3;0o;2;0a;1;0f;0;1b;0"
-
-    ];
-
-    const code =
-        codes[
-            Math.floor(
-                Math.random() * codes.length
-            )
-        ];
+    const button =
+        document.getElementById("generate-crosshair");
 
     const result =
         document.getElementById("crosshair-result");
 
-    result.style.display = "block";
+    if (!button || !result) return;
 
-    result.innerHTML = \`
 
-        <span class="eyebrow">
-            CROSSHAIR CODE
-        </span>
+    function randomItem(array) {
 
-        <p style="word-break:break-all;">
-            \${code}
-        </p>
+        return array[
+            Math.floor(
+                Math.random() * array.length
+            )
+        ];
 
-    \`;
+    }
 
-});
+
+    function generateCrosshair() {
+
+        /*
+         * Controlled VALORANT settings.
+         * We only use values from known
+         * crosshair setting ranges.
+         */
+
+        const color =
+            randomItem([
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+            ]);
+
+
+        const outline =
+            randomItem([
+                "0",
+                "1"
+            ]);
+
+
+        const innerLength =
+            randomItem([
+                "2",
+                "3",
+                "4"
+            ]);
+
+
+        const innerThickness =
+            randomItem([
+                "1",
+                "2"
+            ]);
+
+
+        const innerOffset =
+            randomItem([
+                "1",
+                "2",
+                "3"
+            ]);
+
+
+        const innerOpacity = "1";
+
+
+        /*
+         * Build the VALORANT import code.
+         */
+
+        const code =
+            "0" +
+            ";P;c;" + color +
+            ";h;0" +
+            ";f;0" +
+            ";0t;" + innerThickness +
+            ";0l;" + innerLength +
+            ";0o;" + innerOffset +
+            ";0a;" + innerOpacity +
+            ";0f;0" +
+            ";1b;" + outline;
+
+
+        return code;
+
+    }
+
+
+    button.addEventListener(
+        "click",
+        async () => {
+
+            const code =
+                generateCrosshair();
+
+
+            result.style.display =
+                "block";
+
+
+            result.innerHTML = \`
+
+                <span class="eyebrow">
+                    CROSSHAIR CODE
+                </span>
+
+                <p
+                    style="
+                        word-break:break-all;
+                        margin-top:10px;
+                    "
+                >
+                    \${code}
+                </p>
+
+                <button
+                    id="copy-crosshair"
+                    class="primary-button"
+                    type="button"
+                    style="
+                        border:none;
+                        cursor:pointer;
+                        margin-top:15px;
+                    "
+                >
+                    Copy Code
+                </button>
+
+            \`;
+
+
+            const copyButton =
+                document.getElementById(
+                    "copy-crosshair"
+                );
+
+
+            copyButton.addEventListener(
+                "click",
+                async () => {
+
+                    try {
+
+                        await navigator
+                            .clipboard
+                            .writeText(code);
+
+                        copyButton.textContent =
+                            "Copied!";
+
+                        setTimeout(() => {
+
+                            copyButton.textContent =
+                                "Copy Code";
+
+                        }, 1500);
+
+                    } catch {
+
+                        copyButton.textContent =
+                            "Copy Failed";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+})();
 
 </script>
 
