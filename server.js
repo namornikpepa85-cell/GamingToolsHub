@@ -6,14 +6,14 @@ const fs = require("fs");
 
 const app = express();
 
-const HOST = "127.0.0.1";
-const PORT = 3000;
+const HOST = "0.0.0.0";
+const PORT = process.env.PORT || 3000;
 
 /* ========================================
    PROJECT PATH
 ======================================== */
 
-const PROJECT_DIR = "D:\\GamingToolsHub";
+const PROJECT_DIR = __dirname;
 const PUBLIC_DIR = path.join(PROJECT_DIR, "public");
 const INDEX_FILE = path.join(PUBLIC_DIR, "index.html");
 
