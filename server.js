@@ -909,14 +909,18 @@ function valorantCrosshairTool() {
     <h3>VALORANT Crosshair Generator</h3>
 
     <p>
-        Generate a random competitive-style crosshair code.
+        Generate a competitive VALORANT crosshair.
     </p>
 
     <button
         id="generate-crosshair"
         class="primary-button"
         type="button"
-        style="border:none;cursor:pointer;margin-top:25px;"
+        style="
+            border:none;
+            cursor:pointer;
+            margin-top:25px;
+        "
     >
         Generate Crosshair
     </button>
@@ -930,103 +934,91 @@ function valorantCrosshairTool() {
 (function () {
 
     const button =
-        document.getElementById("generate-crosshair");
+        document.getElementById(
+            "generate-crosshair"
+        );
 
     const result =
-        document.getElementById("crosshair-result");
+        document.getElementById(
+            "crosshair-result"
+        );
 
     if (!button || !result) return;
 
 
-    function randomItem(array) {
+    /*
+     * VALORANT CROSSHAIRS
+     *
+     * Complete import codes.
+     * Do not modify the codes.
+     */
 
-        return array[
+    const crosshairs = [
+
+        {
+            name:
+                "Scream / Flicks / Primmie Consistency",
+
+            code:
+                "0;s;1;P;c;5;o;1;d;1;f;0;0t;6;0l;0;0a;1;0f;0;1b;0;S;c;6;s;0.949;o;1"
+        },
+
+
+        {
+            name:
+                "Marteen Precision",
+
+            code:
+                "0;P;h;0;f;0;0l;4;0o;0;0a;1;0f;0;1b;0"
+        },
+
+
+        {
+            name:
+                "Kaan Match Performance",
+
+            code:
+                "0;s;1;P;c;5;o;1;0l;3;0o;0;0a;1;0f;0;1b;0"
+        },
+
+
+        {
+            name:
+                "Kaan Advanced",
+
+            code:
+                "0;c;1;s;1;P;c;8;u;000000FF;o;0.15;b;1;f;0;m;1;0l;2;0o;1;0a;0.5;0e;0.1;1o;0;1a;1;1m;0;1e;0.23;S;c;0;s;0.5;o;1"
+        },
+
+
+        {
+            name:
+                "Community v2",
+
+            code:
+                "0;P;h;0;f;0;0l;4;0v;3;0g;1;0o;0;0a;1;0f;0;1b;"
+        }
+
+    ];
+
+
+    function generateCrosshair() {
+
+        return crosshairs[
             Math.floor(
-                Math.random() * array.length
+                Math.random() *
+                crosshairs.length
             )
         ];
 
     }
 
 
-    function generateCrosshair() {
-
-        /*
-         * Controlled VALORANT settings.
-         * We only use values from known
-         * crosshair setting ranges.
-         */
-
-        const color =
-            randomItem([
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-            ]);
-
-
-        const outline =
-            randomItem([
-                "0",
-                "1"
-            ]);
-
-
-        const innerLength =
-            randomItem([
-                "2",
-                "3",
-                "4"
-            ]);
-
-
-        const innerThickness =
-            randomItem([
-                "1",
-                "2"
-            ]);
-
-
-        const innerOffset =
-            randomItem([
-                "1",
-                "2",
-                "3"
-            ]);
-
-
-        const innerOpacity = "1";
-
-
-        /*
-         * Build the VALORANT import code.
-         */
-
-        const code =
-            "0" +
-            ";P;c;" + color +
-            ";h;0" +
-            ";f;0" +
-            ";0t;" + innerThickness +
-            ";0l;" + innerLength +
-            ";0o;" + innerOffset +
-            ";0a;" + innerOpacity +
-            ";0f;0" +
-            ";1b;" + outline;
-
-
-        return code;
-
-    }
-
-
     button.addEventListener(
         "click",
-        async () => {
+        () => {
 
-            const code =
+            const selected =
                 generateCrosshair();
 
 
@@ -1037,16 +1029,26 @@ function valorantCrosshairTool() {
             result.innerHTML = \`
 
                 <span class="eyebrow">
-                    CROSSHAIR CODE
+                    GENERATED CROSSHAIR
                 </span>
+
+                <h4
+                    style="
+                        margin-top:10px;
+                        margin-bottom:10px;
+                    "
+                >
+                    \${selected.name}
+                </h4>
 
                 <p
                     style="
                         word-break:break-all;
                         margin-top:10px;
+                        line-height:1.6;
                     "
                 >
-                    \${code}
+                    \${selected.code}
                 </p>
 
                 <button
@@ -1079,7 +1081,9 @@ function valorantCrosshairTool() {
 
                         await navigator
                             .clipboard
-                            .writeText(code);
+                            .writeText(
+                                selected.code
+                            );
 
                         copyButton.textContent =
                             "Copied!";
@@ -1091,7 +1095,12 @@ function valorantCrosshairTool() {
 
                         }, 1500);
 
-                    } catch {
+                    } catch (error) {
+
+                        console.error(
+                            "Clipboard error:",
+                            error
+                        );
 
                         copyButton.textContent =
                             "Copy Failed";
@@ -1112,7 +1121,7 @@ function valorantCrosshairTool() {
 
 }
 
-/* ========================================
+/* ========================================   
    ROBLOX PROFILE
 ======================================== */
 
